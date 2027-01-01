@@ -1,15 +1,28 @@
 #include <stdio.h>
 
-void int_to_bit(int bit, int *bit_array) {
+void int_to_bit(signed int bit, int *bit_array) {
     int i = 0;
 
-    if (bit == 0) {
-        bit_array[0] = 0;
-        return;
-
+    if (bit >= 0) {
+        bit_array[31] = 0;
     }
 
-    while (bit > 0 && i <= 31) {
+    else {
+        if (bit == -2147483648) {
+            bit_array[31] = 1;
+            while (i <= 30) {
+                bit_array[i++] = 0;
+            }
+        }
+
+        else {
+            
+            bit_array[31] = 1;
+            bit *= -1;
+        }
+    }
+
+    while (i <= 30) {
         bit_array[i++] = bit % 2;
         bit /= 2;
     }
